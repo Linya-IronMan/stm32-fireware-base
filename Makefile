@@ -23,13 +23,14 @@ FLASH_ADDRESS ?= 0x08000000
 CPU_FLAGS := -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
 # HAL 驱动配置及芯片型号宏，与 Keil 工程保持一致。
 CPPFLAGS := -DUSE_HAL_DRIVER -DSTM32F103xB
-CPPFLAGS += -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/CMSIS/Include -IDrivers -IUsers -IDrivers/SYSTEM/delay -IDrivers/SYSTEM/sys -IDrivers/SYSTEM/uart1 -IDrivers/BSP/led
+CPPFLAGS += -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/CMSIS/Include -IDrivers -IUsers -IDrivers/SYSTEM/delay -IDrivers/SYSTEM/sys -IDrivers/SYSTEM/uart1 -IDrivers/BSP/led -IDrivers/BSP/pwm
 # 参与构建的用户程序、系统支持代码和 HAL 驱动源文件。
 C_SOURCES := Projects/GCC/syscalls.c \
 	Users/main.c \
 	Users/stm32f1xx_it.c \
 	Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/system_stm32f1xx.c \
 	Drivers/BSP/led/led.c \
+	Drivers/BSP/pwm/pwm.c \
 	Drivers/SYSTEM/delay/delay.c \
 	Drivers/SYSTEM/sys/sys.c \
 	Drivers/SYSTEM/uart1/uart1.c \
@@ -40,6 +41,7 @@ C_SOURCES := Projects/GCC/syscalls.c \
 	Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c \
 	Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c \
 	Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_usart.c \
+	Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c \
 	Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c \
 	Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c
 ASM_SOURCES := Projects/GCC/startup_stm32f103xb.S

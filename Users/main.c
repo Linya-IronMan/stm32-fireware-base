@@ -1,22 +1,44 @@
 #include "sys.h"
 #include "delay.h"
-#include "led.h"
-
+#include "pwm.h"
 
 int main(void)
 {
-    HAL_Init();                         /* 初始化HAL库 */
-    stm32_clock_init(RCC_PLL_MUL9);     /* 设置时钟, 72Mhz */
-    led_init();                         /* 初始化LED灯 */
-//    led1_on();                        /* 点亮LED1 */
-//    led1_off();                       /* 熄灭LED1 */
+    HAL_Init();
+    stm32_clock_init(RCC_PLL_MUL9);
+    pwm_init();
 
-    while(1)
+    uint16_t duty = 0U;
+    int16_t direction = 5;
+
+    while (1)
     {
-//        led1_toggle();
-        led1_on();
-        delay_ms(2000);
-        led1_off();
-        delay_ms(2000);
+        pwm_set_duty(duty);
+        delay_ms(10);
+
+        if (direction > 0)
+        {
+            if (duty >= PWM_DUTY_MAX - (uint16_t)direction)
+            {
+                duty = PWM_DUTY_MAX;
+                direction = -direction;
+            }
+            else
+            {
+                duty += (uint16_t)direction;
+            }
+        }
+        else
+        {
+            if (duty <= (uint16_t)(-direction))
+            {
+                duty = 0U;
+                direction = -direction;
+            }
+            else
+            {
+                duty -= (uint16_t)(-direction);
+            }
+        }
     }
 }
