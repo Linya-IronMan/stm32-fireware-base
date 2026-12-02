@@ -57,7 +57,7 @@ OBJECTS := $(addprefix $(BUILD_DIR)/,$(C_SOURCES:.c=.o) $(ASM_SOURCES:.S=.o))
 DEPS := $(OBJECTS:.o=.d)
 
 .DEFAULT_GOAL := all
-.PHONY: all clean size probe flash docs
+.PHONY: all install clean size probe flash docs
 # 默认生成 ELF、Intel HEX 和 BIN 三种固件格式。
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
@@ -87,6 +87,11 @@ $(BUILD_DIR)/%.bin: $(BUILD_DIR)/%.elf
 # 单独查看 ELF 文件的代码、数据和内存占用统计。
 size: $(BUILD_DIR)/$(TARGET).elf
 	$(SIZE) "$<"
+
+# 根据根目录 Brewfile 安装项目所需的 Homebrew 工具。
+install:
+	@command -v brew >/dev/null 2>&1 || { echo "错误：未找到 Homebrew，请先安装 Homebrew。" >&2; exit 1; }
+	brew bundle install --file=Brewfile
 
 # 检测已连接的 ST-Link 和目标芯片信息。
 probe:
