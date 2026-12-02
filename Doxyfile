@@ -1,0 +1,17 @@
+PROJECT_NAME           = "STM32F103 Driver Reference"
+PROJECT_BRIEF          = "BSP and system driver API and configuration macros"
+OUTPUT_DIRECTORY       = build/doxygen
+INPUT                  = Drivers/BSP Drivers/SYSTEM
+INPUT_ENCODING          = UTF-8
+INPUT_FILTER            = python3 tools/doxygen_input_filter.py
+FILTER_SOURCE_FILES     = YES
+FILE_PATTERNS           = *.c *.h
+RECURSIVE               = YES
+EXTRACT_ALL             = YES
+EXTRACT_STATIC          = YES
+OPTIMIZE_OUTPUT_FOR_C   = YES
+GENERATE_HTML           = YES
+GENERATE_LATEX          = NO
+WARN_IF_UNDOCUMENTED    = NO
+WARN_IF_DOC_ERROR       = YES
+QUIET                   = YES

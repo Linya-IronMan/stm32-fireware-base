@@ -19,6 +19,8 @@ SIZE := $(TOOL_PREFIX)size
 ST_INFO ?= st-info
 ST_FLASH ?= st-flash
 FLASH_ADDRESS ?= 0x08000000
+DOXYGEN ?= doxygen
+BROWSER ?= open
 # 编译和汇编均针对 Cortex-M3 Thumb 指令集，浮点 ABI 使用软件实现。
 CPU_FLAGS := -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
 # HAL 驱动配置及芯片型号宏，与 Keil 工程保持一致。
@@ -55,7 +57,7 @@ OBJECTS := $(addprefix $(BUILD_DIR)/,$(C_SOURCES:.c=.o) $(ASM_SOURCES:.S=.o))
 DEPS := $(OBJECTS:.o=.d)
 
 .DEFAULT_GOAL := all
-.PHONY: all clean size probe flash
+.PHONY: all clean size probe flash docs
 # 默认生成 ELF、Intel HEX 和 BIN 三种固件格式。
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
@@ -94,6 +96,11 @@ probe:
 flash: all
 	$(ST_INFO) --probe
 	$(ST_FLASH) --reset write $(BUILD_DIR)/$(TARGET).bin $(FLASH_ADDRESS)
+
+# 使用 Doxygen 生成 BSP/SYSTEM 驱动参考文档并打开首页。
+docs:
+	$(DOXYGEN) Doxyfile
+	$(BROWSER) "$(BUILD_DIR)/doxygen/html/index.html"
 
 # 删除整个构建目录及其中的中间文件和固件产物。
 clean:

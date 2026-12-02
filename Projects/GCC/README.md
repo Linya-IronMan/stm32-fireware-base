@@ -7,10 +7,11 @@
 ```sh
 make -j8
 make size
+make docs       # 生成 BSP/SYSTEM 驱动 API 文档
 make clean
 ```
 
-产物位于 `build/`：`stm32f103.elf`（调试）、`stm32f103.hex`、`stm32f103.bin`（固件）以及 `.map`（链接布局）。
+固件产物位于 `build/`：`stm32f103.elf`（调试）、`stm32f103.hex`、`stm32f103.bin`（固件）以及 `.map`（链接布局）。运行 `make docs` 可生成驱动 HTML 文档到 `build/doxygen/html/` 并自动打开首页，需要安装 Doxygen 和 Python 3。浏览器命令可通过 `BROWSER` 覆盖。
 
 Makefile 优先使用 PATH 中的 `arm-none-eabi-gcc`；否则使用 `~/.local/opt/arm-gnu-toolchain/bin`。本机使用 Arm 官方 14.2.Rel1 的 darwin-arm64-arm-none-eabi 工具链。其他安装位置可显式指定：
 
@@ -31,6 +32,6 @@ make -j8 GCC_PATH=/path/to/toolchain/bin
 
 ## 验证边界
 
-已完成交叉编译和链接，并通过 ST-Link 烧录及写入校验。固件容量、复位/栈向量、SysTick 与 USART1 中断入口、未解析符号和 HEX 校验和均已检查。
+当前源码已完成交叉编译和链接。PWM 与 LED 渐变驱动的实际波形及上板效果，需在对应硬件上验证。此前固件曾通过 ST-Link 烧录和写入校验。
 
 原代码使用外部 8 MHz 晶振、PLL 倍频到 72 MHz，以及 PB8 低电平点亮 LED。实际上板效果需开发板电路与这些设置相符。
