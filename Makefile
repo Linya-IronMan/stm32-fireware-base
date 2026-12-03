@@ -29,6 +29,7 @@ C_SOURCES := Projects/GCC/syscalls.c \
 	Users/main.c \
 	Users/experiments/pwm_breathing/pwm_breathing.c \
 	Users/experiments/pwm_breathing/pwm_breathing_for.c \
+	Users/experiments/uart_print/uart_print.c \
 	Users/stm32f1xx_it.c \
 	Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/system_stm32f1xx.c \
 	Drivers/BSP/led/led.c \
