@@ -27,6 +27,8 @@ CPPFLAGS += -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/STM32F1xx_HAL_
 # 参与构建的用户程序、系统支持代码和 HAL 驱动源文件。
 C_SOURCES := Projects/GCC/syscalls.c \
 	Users/main.c \
+	Users/experiments/pwm_breathing/pwm_breathing.c \
+	Users/experiments/pwm_breathing_for/pwm_breathing_for.c \
 	Users/stm32f1xx_it.c \
 	Drivers/CMSIS/Device/ST/STM32F1xx/Source/Templates/system_stm32f1xx.c \
 	Drivers/BSP/led/led.c \
