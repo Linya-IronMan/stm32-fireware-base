@@ -57,7 +57,7 @@ OBJECTS := $(addprefix $(BUILD_DIR)/,$(C_SOURCES:.c=.o) $(ASM_SOURCES:.S=.o))
 DEPS := $(OBJECTS:.o=.d)
 
 .DEFAULT_GOAL := all
-.PHONY: all install clean size probe flash docs
+.PHONY: all install compile_commands clean size probe flash docs
 # 默认生成 ELF、Intel HEX 和 BIN 三种固件格式。
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
@@ -92,6 +92,11 @@ size: $(BUILD_DIR)/$(TARGET).elf
 install:
 	@command -v brew >/dev/null 2>&1 || { echo "错误：未找到 Homebrew，请先安装 Homebrew。" >&2; exit 1; }
 	brew bundle install --file=Brewfile
+
+# 用 Bear 捕获实际执行的编译命令，生成供 clangd 使用的编译数据库。
+compile_commands:
+	@command -v bear >/dev/null 2>&1 || { echo "错误：未找到 Bear，请先运行 make install。" >&2; exit 1; }
+	bear -- $(MAKE) -B all
 
 # 检测已连接的 ST-Link 和目标芯片信息。
 probe:

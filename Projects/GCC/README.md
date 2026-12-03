@@ -7,9 +7,12 @@
 ```sh
 make -j8
 make size
+make compile_commands  # 生成 clangd 使用的 compile_commands.json
 make docs       # 生成 BSP/SYSTEM 驱动 API 文档
 make clean
 ```
+
+`make compile_commands` 使用 Bear 捕获 Make 实际执行的编译命令，并强制完整重编译以确保数据库包含所有源文件。生成的 `compile_commands.json` 位于项目根目录，供 clangd 自动读取。首次使用前运行 `make install` 安装 Brewfile 中声明的工具。
 
 固件产物位于 `build/`：`stm32f103.elf`（调试）、`stm32f103.hex`、`stm32f103.bin`（固件）以及 `.map`（链接布局）。运行 `make docs` 可生成驱动 HTML 文档到 `build/doxygen/html/` 并自动打开首页，需要安装 Doxygen 和 Python 3。浏览器命令可通过 `BROWSER` 覆盖。
 

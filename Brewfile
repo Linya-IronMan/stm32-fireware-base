@@ -6,3 +6,6 @@ brew "stlink"
 
 # API documentation generator used by `make docs`.
 brew "doxygen"
+
+# Captures actual compiler invocations for clangd's compilation database.
+brew "bear"

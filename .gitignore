@@ -1,2 +1,3 @@
 # GNU Make 编译生成的中间文件和固件产物
 /build/
+/compile_commands.json
