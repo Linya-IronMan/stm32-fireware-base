@@ -1,5 +1,5 @@
-# ARM cross-compiler used to build the STM32 firmware.
-brew "arm-none-eabi-gcc"
+# Complete ARM GNU toolchain, including Newlib headers and libraries.
+cask "gcc-arm-embedded"
 
 # ST-Link utilities used by `make probe` and `make flash`.
 brew "stlink"

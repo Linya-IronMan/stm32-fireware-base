@@ -3,10 +3,8 @@
 TARGET := stm32f103
 BUILD_DIR := build
 PREFIX := arm-none-eabi-
-# 优先使用 PATH 中的工具链，否则回退到本机 Arm GNU Toolchain 安装目录。
-ifeq ($(shell command -v $(PREFIX)gcc 2>/dev/null),)
-GCC_PATH ?= $(HOME)/.local/opt/arm-gnu-toolchain/bin
-endif
+# 优先使用独立安装的完整 Arm GNU Toolchain，否则使用 PATH 中的工具链。
+GCC_PATH ?= $(if $(wildcard $(HOME)/.local/opt/arm-gnu-toolchain/bin/$(PREFIX)gcc),$(HOME)/.local/opt/arm-gnu-toolchain/bin)
 ifneq ($(strip $(GCC_PATH)),)
 TOOL_PREFIX := $(GCC_PATH)/$(PREFIX)
 else
@@ -93,10 +91,13 @@ install:
 	@command -v brew >/dev/null 2>&1 || { echo "错误：未找到 Homebrew，请先安装 Homebrew。" >&2; exit 1; }
 	brew bundle install --file=Brewfile
 
-# 用 Bear 捕获实际执行的编译命令，生成供 clangd 使用的编译数据库。
+# 将完整构建的 Make 命令列表转换为供 clangd 使用的编译数据库。
 compile_commands:
 	@command -v bear >/dev/null 2>&1 || { echo "错误：未找到 Bear，请先运行 make install。" >&2; exit 1; }
-	bear -- $(MAKE) -B all
+	@mkdir -p "$(BUILD_DIR)"
+	$(MAKE) -Bn all > "$(BUILD_DIR)/compile_commands.sh"
+	bear parse-sh --input "$(BUILD_DIR)/compile_commands.sh" --output compile_commands.json
+	@$(RM) "$(BUILD_DIR)/compile_commands.sh"
 
 # 检测已连接的 ST-Link 和目标芯片信息。
 probe:

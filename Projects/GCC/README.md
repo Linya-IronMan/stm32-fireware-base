@@ -12,11 +12,11 @@ make docs       # 生成 BSP/SYSTEM 驱动 API 文档
 make clean
 ```
 
-`make compile_commands` 使用 Bear 捕获 Make 实际执行的编译命令，并强制完整重编译以确保数据库包含所有源文件。生成的 `compile_commands.json` 位于项目根目录，供 clangd 自动读取。首次使用前运行 `make install` 安装 Brewfile 中声明的工具。
+`make compile_commands` 使用 Make 输出完整构建命令列表，再由 Bear 转换为编译数据库，不会执行编译。生成的 `compile_commands.json` 位于项目根目录，供 clangd 自动读取。首次使用前运行 `make install` 安装 Brewfile 中声明的工具。
 
 固件产物位于 `build/`：`stm32f103.elf`（调试）、`stm32f103.hex`、`stm32f103.bin`（固件）以及 `.map`（链接布局）。运行 `make docs` 可生成驱动 HTML 文档到 `build/doxygen/html/` 并自动打开首页，需要安装 Doxygen 和 Python 3。浏览器命令可通过 `BROWSER` 覆盖。
 
-Makefile 优先使用 PATH 中的 `arm-none-eabi-gcc`；否则使用 `~/.local/opt/arm-gnu-toolchain/bin`。本机使用 Arm 官方 14.2.Rel1 的 darwin-arm64-arm-none-eabi 工具链。其他安装位置可显式指定：
+Makefile 优先使用 `~/.local/opt/arm-gnu-toolchain/bin` 中的完整 Arm GNU Toolchain；该目录不存在时使用 PATH 中的 `arm-none-eabi-gcc`。Brewfile 通过 `gcc-arm-embedded` cask 安装包含 Newlib 的完整工具链。其他安装位置可显式指定：
 
 ```sh
 make -j8 GCC_PATH=/path/to/toolchain/bin
