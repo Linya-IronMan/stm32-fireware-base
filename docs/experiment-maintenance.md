@@ -1,6 +1,8 @@
 # 实验维护说明
 
-`Users/experiments/` 下每个实验使用一个独立子目录，目录内放置实验源码和 `README.md` 实验记录。公共头文件 `experiments.h` 放在各子目录的上一级，集中声明实验入口。`main()` 负责初始化 HAL、配置系统时钟，再调用选中的实验入口。
+`Users/experiments/` 按实验主题建目录。同一实验的多种实现放在同一目录，各用独立的源文件和入口函数，共用一份 `README.md`。公共头文件 `experiments.h` 放在各子目录的上一级，集中声明实验入口。`main()` 负责初始化 HAL、配置系统时钟，再调用选中的入口。
+
+给已有实验增加实现时，在原目录添加源文件，将入口声明加入 `experiments.h`，将源文件路径加入 Makefile 的 `C_SOURCES`，并在该实验的 README 中补充入口、源码链接和相关问题。[PWM 呼吸灯实验记录](../Users/experiments/pwm_breathing/README.md)
 
 ## 切换或复现已有实验
 

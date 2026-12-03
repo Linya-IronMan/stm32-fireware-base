@@ -11,7 +11,7 @@
  */
 void experiment_pwm_breathing_for(void)
 {
-    const int duty_step = 5;
+    const int duty_step = 10;
     const uint16_t step_delay_ms = 10U;
 
     pwm_init();
