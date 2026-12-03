@@ -112,7 +112,12 @@ void uart1_init(uint32_t baudrate)
     uart1_handle.Init.Parity = UART_PARITY_NONE;                            /* 无奇偶校验位 */
     uart1_handle.Init.HwFlowCtl = UART_HWCONTROL_NONE;                      /* 无硬件流控 */
     uart1_handle.Init.Mode = UART_MODE_TX_RX;                               /* 收发模式 */
-    HAL_UART_Init(&uart1_handle);                                           /* HAL_UART_Init()会使能UART1 */
+    if (HAL_UART_Init(&uart1_handle) != HAL_OK)
+    {
+        while (1)
+        {
+        }
+    }
 }
 
 /**
