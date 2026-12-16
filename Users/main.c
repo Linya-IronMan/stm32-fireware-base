@@ -5,5 +5,5 @@ int main(void)
 {
     HAL_Init();
     stm32_clock_init(RCC_PLL_MUL9);
-    experiment_uart_print();
+    experiment_button_time();
 }

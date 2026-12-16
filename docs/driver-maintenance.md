@@ -40,11 +40,14 @@
 | --- | --- | --- |
 | LED1 | `Drivers/BSP/led/led.c` | PB8，低电平点亮 |
 | PWM | `Drivers/BSP/pwm/pwm.c` | TIM4_CH3/PB8，默认 TIM4 映射，低电平有效，1 kHz |
+| 按钮 2 计时 | `Drivers/BSP/button_time/button_time.c` | TIM2_CH2/PA1，默认 TIM2 映射，上拉输入、按下接地，1 MHz 计数，20 ms 消抖 |
 | UART1 | `Drivers/SYSTEM/uart1/uart1.c` | USART1，PA9 TX、PA10 RX，默认 AFIO 映射 |
 | 系统时钟 | `Drivers/SYSTEM/sys/sys.c`、`Users/stm32f1xx_hal_conf.h` | HSE 输入频率由 `HSE_VALUE` 定义，PLL 提供系统时钟，APB1 二分频 |
 | 延时 | `Drivers/SYSTEM/delay/delay.c` | 使用 `SystemCoreClock` 计算 SysTick 周期 |
 
 PWM 与 LED1 共用 PB8。使用 PWM 时，不能同时调用 `led_init()` 将 PB8 配置为普通 GPIO 输出。
+
+按钮 2 计时驱动独占 TIM2 的计数器和通道 2，默认接线为 PA1 到按钮、按钮另一端到 GND。按钮 2 的板载引脚尚待确认，实际接线须与此配置匹配。TIM2_CH2 使用固定的通道 2 捕获状态位，由 `Users/stm32f1xx_it.c` 中的 `TIM2_IRQHandler()` 转交驱动处理。切换定时器实例时，同步修改 IRQ 入口、IRQ 号和 AFIO 映射。捕获与溢出处理的最大中断延迟须小于半个计数周期，当前为 32.768 ms。[实验接线与计时说明](../Users/experiments/button_time/README.md)
 
 ## 更换连线流程
 

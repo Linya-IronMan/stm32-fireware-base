@@ -21,6 +21,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f1xx_hal.h"
 #include "stm32f1xx_it.h"
+#include "button_time.h"
    
 /** @addtogroup STM32F1xx_HAL_Examples
   * @{
@@ -148,10 +149,15 @@ void SysTick_Handler(void)
 /******************************************************************************/
 
 /**
-  * @brief  This function handles PPP interrupt request.
+  * @brief  This function handles TIM2 capture and update interrupt requests.
   * @param  None
   * @retval None
   */
+void TIM2_IRQHandler(void)
+{
+    button_time_irq_handler();
+}
+
 /*void PPP_IRQHandler(void)
 {
 }*/

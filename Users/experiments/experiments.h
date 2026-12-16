@@ -10,4 +10,7 @@ void experiment_pwm_breathing_for(void);
 /** 每隔约一秒通过 USART1 打印一次计数。 */
 void experiment_uart_print(void);
 
+/** 使用通道 2 输入捕获统计按钮 2 按下的持续时间，并通过 USART1 输出。 */
+void experiment_button_time(void);
+
 #endif
